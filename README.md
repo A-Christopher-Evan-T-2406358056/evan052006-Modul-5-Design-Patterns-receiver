@@ -66,7 +66,7 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [X] Commit: `Create Notification database and Notification repository struct skeleton.`
     -   [X] Commit: `Implement add function in Notification repository.`
     -   [X] Commit: `Implement list_all_as_string function in Notification repository.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
+    -   [X] Write answers of your learning module's "Reflection Subscriber-1" questions in this README.
 -   **STAGE 3: Implement services and controllers**
     -   [ ] Commit: `Create Notification service struct skeleton.`
     -   [ ] Commit: `Implement subscribe function in Notification service.`
@@ -85,5 +85,12 @@ This is the place for you to write reflections:
 ### Mandatory (Subscriber) Reflections
 
 #### Reflection Subscriber-1
+##### In this tutorial, we used RwLock<> to synchronise the use of Vec of Notifications. Explain why it is necessary for this case, and explain why we do not use Mutex<> instead?
+Jika tidak menggunakan sinkronisasi apapun, murni Vec dapat terkena race condition karena banyak handler receive() mengirim request ke server mengakibatkan banyak threads yang menulis (tambah notifikasi ke repo) dengan behavior yang tidak terdefinisi. Solusi naive adalah pertama memikir untuk membatasi hanya satu thread bisa melakukan operasi apapun (R/W) dengan Vec, namun sebenarnya operasi Read tidak perlu dibatasi jika Vec tidak ditulis (sudah aman saja Vec tidak berubah jika dibaca). Hal ini membuat RwLock jauh lebih cepat karena sifatnya tidak blocking terhadap banyak operasi read (list notification atau controller apapun yang membaca notification). 
+
+##### In this tutorial, we used lazy_static external library to define Vec and DashMap as a “static” variable. Compared to Java where we can mutate the content of a static variable via a static function, why did not Rust allow us to do so?
+Karena Rust memaksa tidak hanya memory safety tapi juga thread safety saat kompilasi, Variable global (static) yang dapat diubah (mutable) dapat secara mudah menyebabkan race condition. Dapat terlihat pengecualian berlaku saat tipe data dibungkus primitive locks (seperti Mutex atau RW lock) atau memakai data type yang sudah thread safe (DashMap). 
+
 
 #### Reflection Subscriber-2
+
