@@ -77,7 +77,7 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [X] Commit: `Implement receive function in Notification controller.`
     -   [X] Commit: `Implement list_messages function in Notification service.`
     -   [X] Commit: `Implement list function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
+    -   [X] Write answers of your learning module's "Reflection Subscriber-2" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -93,4 +93,10 @@ Karena Rust memaksa tidak hanya memory safety tapi juga thread safety saat kompi
 
 
 #### Reflection Subscriber-2
+##### Have you explored things outside of the steps in the tutorial, for example: src/lib.rs? If not, explain why you did not do so. If yes, explain things that you have learned from those other parts of code.
+Salah satunya yang saya eksplor adalah terkait lib.rs dimana pattern Singleton dipakai AppConfig serta ClientRequestnya. Keduanya dirasa sangat masuk akal dibuat singleton, dimana AppConfig yang bersifat global pada satu app, serta ClientRequest yang singleton menyederhanakan app (seperti suatu wrapper untuk semua request kedepannya). 
+##### Since you have completed the tutorial by now and have tried to test your notification system by spawning multiple instances of Receiver, explain how Observer pattern eases you to plug in more subscribers. How about spawning more than one instance of Main app, will it still be easy enough to add to the system?
+Observer pattern membuat skalabilitas subscribers jauh lebih mudah dengan menyimpan Subscribers dalam repository serta melakukan generalisasi fungsi notifikasi ke seluruh subscriber baru (update()). Namun walaupun observer pattern umumnya dibuat untuk pola One-to-Many (i.e. setiap publisher harus memiliki list subscribers), dalam kasus aplikasi rocket yang dilakukan separasi repository dan service, hal ini membuat penambahan Main app juga cukup mudah asalkan kode repository diubah menggunakan data yang yang sama (umumnya dengan DBMS seperti postgre). Ini sebabkan dalam BambangShop, publisher sendiri tidak wajib mengontrol data (dibungkus repository) sehingga banyak subscriber yang berbeda yang subscribe ke publisher berbeda tidak masalah asalkan sumber datanya tetap sama.
 
+##### Have you tried to make your own Tests, or enhance documentation on your Postman collection? If you have tried those features, tell us whether it is useful for your work (it can be your tutorial work or your Group Project).
+Belum mencoba menerapkan Postman Collection pada Group Project sekarang (i.e. masuk membuat suatu request secara proaktif satu per satu). Tutorial ini memberikan wawasan lebih baik untuk testing API yang lebih mudah.
